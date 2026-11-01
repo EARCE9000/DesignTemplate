@@ -378,18 +378,24 @@
             <div>
               <!-- 期限の切れたキーが 1 本以上あるときだけ出す。ゴミ箱で、自分の期限切れのキーをまとめて消す -->
               <div class="result_meta"><span style="margin-left:auto">期限切れのキー: 1 本</span><button type="button" class="icon_button danger" title="期限切れのキーをまとめて削除" aria-label="期限切れのキーをまとめて削除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></div>
-              <div class="data_table_wrap">
-                <table class="data_table">
-                  <thead>
-                    <tr><th>ラベル</th><th>権限</th><th>発行</th><th>有効期限</th><th>最終使用</th><th>操作</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><td>夜間の取り込み</td><td>ReadOnly</td><td style="white-space:nowrap">2026-09-14 04:15:05</td><td style="white-space:nowrap"><span class="status_badge pending">無期限</span></td><td style="white-space:nowrap">2026-10-24 01:15:05</td><td class="row_actions"><button type="button" class="icon_button danger" title="削除" aria-label="削除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></td></tr>
-                    <tr><td>AI エージェント用</td><td>ReadWrite</td><td style="white-space:nowrap">2026-10-22 04:15:05</td><td style="white-space:nowrap">2027-01-20 04:15:05<div class="runtime_text">あと 88 日</div></td><td style="white-space:nowrap">2026-10-24 03:55:05</td><td class="row_actions"><button type="button" class="icon_button danger" title="削除" aria-label="削除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></td></tr>
-                    <tr><td><span class="null_val">メモなし</span></td><td>ReadOnly</td><td style="white-space:nowrap">2026-10-23 23:15:05</td><td style="white-space:nowrap">2026-10-24 10:15:05<div class="runtime_text">あと 6 時間</div></td><td style="white-space:nowrap"><span class="null_val">なし</span></td><td class="row_actions"><button type="button" class="icon_button danger" title="削除" aria-label="削除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></td></tr>
-                    <tr class="row_expired"><td>古い作業用</td><td>ReadWrite</td><td style="white-space:nowrap">2026-07-16 04:15:05</td><td style="white-space:nowrap">2026-10-14 04:15:05<div class="runtime_text">期限切れ</div></td><td style="white-space:nowrap">2026-10-12 04:15:05</td><td class="row_actions"><button type="button" class="icon_button danger" title="削除" aria-label="削除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></td></tr>
-                  </tbody>
-                </table>
+                <!-- キーごとに 1 枚のカードを縦 1 列に。1 行目に用途のメモとゴミ箱、2 行目に 権限・発行・有効期限・最終使用(サービスに固有の項目は権限の後ろ)。期限の長い物が先、切れた物は薄く(expired)後、無期限は枠の色(unlimited) -->
+              <div class="api_key_cards">
+                  <div class="api_key_card unlimited">
+                    <div class="api_key_card_head"><div class="api_key_card_label">夜間の取り込み</div><button type="button" class="icon_button danger" title="削除" aria-label="削除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></div>
+                    <dl><div><dt>権限</dt><dd>ReadOnly</dd></div><div><dt>発行</dt><dd>2026-09-14 04:15:05</dd></div><div><dt>有効期限</dt><dd><span class="status_badge pending">無期限</span></dd></div><div><dt>最終使用</dt><dd>2026-10-24 01:15:05</dd></div></dl>
+                  </div>
+                  <div class="api_key_card">
+                    <div class="api_key_card_head"><div class="api_key_card_label">AI エージェント用</div><button type="button" class="icon_button danger" title="削除" aria-label="削除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></div>
+                    <dl><div><dt>権限</dt><dd>ReadWrite</dd></div><div><dt>発行</dt><dd>2026-10-22 04:15:05</dd></div><div><dt>有効期限</dt><dd>2027-01-20 04:15:05<span class="runtime_text">あと 88 日</span></dd></div><div><dt>最終使用</dt><dd>2026-10-24 03:55:05</dd></div></dl>
+                  </div>
+                  <div class="api_key_card">
+                    <div class="api_key_card_head"><div class="api_key_card_label"><span class="null_val">メモなし</span></div><button type="button" class="icon_button danger" title="削除" aria-label="削除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></div>
+                    <dl><div><dt>権限</dt><dd>ReadOnly</dd></div><div><dt>発行</dt><dd>2026-10-23 23:15:05</dd></div><div><dt>有効期限</dt><dd>2026-10-24 10:15:05<span class="runtime_text">あと 6 時間</span></dd></div><div><dt>最終使用</dt><dd><span class="null_val">なし</span></dd></div></dl>
+                  </div>
+                  <div class="api_key_card expired">
+                    <div class="api_key_card_head"><div class="api_key_card_label">古い作業用</div><button type="button" class="icon_button danger" title="削除" aria-label="削除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></div>
+                    <dl><div><dt>権限</dt><dd>ReadWrite</dd></div><div><dt>発行</dt><dd>2026-07-16 04:15:05</dd></div><div><dt>有効期限</dt><dd>2026-10-14 04:15:05<span class="runtime_text">期限切れ</span></dd></div><div><dt>最終使用</dt><dd>2026-10-12 04:15:05</dd></div></dl>
+                  </div>
               </div>
             </div>
           </div>
@@ -437,19 +443,28 @@
             <div>
               <!-- 期限の切れたキーが 1 本以上あるときだけ出す。ゴミ箱で、自分の期限切れのキーをまとめて消す -->
               <div class="result_meta"><span style="margin-left:auto">期限切れのキー: 1 本</span><button type="button" class="icon_button danger" title="期限切れのキーをまとめて削除" aria-label="期限切れのキーをまとめて削除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></div>
-              <div class="data_table_wrap">
-                <table class="data_table">
-                  <thead>
-                    <tr><th>ラベル</th><th>権限</th><th>発行</th><th>有効期限</th><th>最終使用</th><th>操作</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><td>夜間の取り込み</td><td>ReadOnly</td><td style="white-space:nowrap">2026-09-14 04:15:05</td><td style="white-space:nowrap"><span class="status_badge pending">無期限</span></td><td style="white-space:nowrap">2026-10-24 01:15:05</td><td class="row_actions"><button type="button" class="icon_button danger" title="削除" aria-label="削除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></td></tr>
-                    <tr><td>AI エージェント用</td><td>ReadWrite</td><td style="white-space:nowrap">2026-10-24 04:15:51</td><td style="white-space:nowrap">2027-10-24 04:15:51<div class="runtime_text">あと 365 日</div></td><td style="white-space:nowrap"><span class="null_val">なし</span></td><td class="row_actions"><button type="button" class="icon_button danger" title="削除" aria-label="削除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></td></tr>
-                    <tr><td>AI エージェント用</td><td>ReadWrite</td><td style="white-space:nowrap">2026-10-22 04:15:05</td><td style="white-space:nowrap">2027-01-20 04:15:05<div class="runtime_text">あと 88 日</div></td><td style="white-space:nowrap">2026-10-24 03:55:05</td><td class="row_actions"><button type="button" class="icon_button danger" title="削除" aria-label="削除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></td></tr>
-                    <tr><td><span class="null_val">メモなし</span></td><td>ReadOnly</td><td style="white-space:nowrap">2026-10-23 23:15:05</td><td style="white-space:nowrap">2026-10-24 10:15:05<div class="runtime_text">あと 6 時間</div></td><td style="white-space:nowrap"><span class="null_val">なし</span></td><td class="row_actions"><button type="button" class="icon_button danger" title="削除" aria-label="削除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></td></tr>
-                    <tr class="row_expired"><td>古い作業用</td><td>ReadWrite</td><td style="white-space:nowrap">2026-07-16 04:15:05</td><td style="white-space:nowrap">2026-10-14 04:15:05<div class="runtime_text">期限切れ</div></td><td style="white-space:nowrap">2026-10-12 04:15:05</td><td class="row_actions"><button type="button" class="icon_button danger" title="削除" aria-label="削除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></td></tr>
-                  </tbody>
-                </table>
+                <!-- キーごとに 1 枚のカードを縦 1 列に。1 行目に用途のメモとゴミ箱、2 行目に 権限・発行・有効期限・最終使用(サービスに固有の項目は権限の後ろ)。期限の長い物が先、切れた物は薄く(expired)後、無期限は枠の色(unlimited) -->
+              <div class="api_key_cards">
+                  <div class="api_key_card unlimited">
+                    <div class="api_key_card_head"><div class="api_key_card_label">夜間の取り込み</div><button type="button" class="icon_button danger" title="削除" aria-label="削除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></div>
+                    <dl><div><dt>権限</dt><dd>ReadOnly</dd></div><div><dt>発行</dt><dd>2026-09-14 04:15:05</dd></div><div><dt>有効期限</dt><dd><span class="status_badge pending">無期限</span></dd></div><div><dt>最終使用</dt><dd>2026-10-24 01:15:05</dd></div></dl>
+                  </div>
+                  <div class="api_key_card">
+                    <div class="api_key_card_head"><div class="api_key_card_label">AI エージェント用</div><button type="button" class="icon_button danger" title="削除" aria-label="削除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></div>
+                    <dl><div><dt>権限</dt><dd>ReadWrite</dd></div><div><dt>発行</dt><dd>2026-10-24 04:15:51</dd></div><div><dt>有効期限</dt><dd>2027-10-24 04:15:51<span class="runtime_text">あと 365 日</span></dd></div><div><dt>最終使用</dt><dd><span class="null_val">なし</span></dd></div></dl>
+                  </div>
+                  <div class="api_key_card">
+                    <div class="api_key_card_head"><div class="api_key_card_label">AI エージェント用</div><button type="button" class="icon_button danger" title="削除" aria-label="削除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></div>
+                    <dl><div><dt>権限</dt><dd>ReadWrite</dd></div><div><dt>発行</dt><dd>2026-10-22 04:15:05</dd></div><div><dt>有効期限</dt><dd>2027-01-20 04:15:05<span class="runtime_text">あと 88 日</span></dd></div><div><dt>最終使用</dt><dd>2026-10-24 03:55:05</dd></div></dl>
+                  </div>
+                  <div class="api_key_card">
+                    <div class="api_key_card_head"><div class="api_key_card_label"><span class="null_val">メモなし</span></div><button type="button" class="icon_button danger" title="削除" aria-label="削除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></div>
+                    <dl><div><dt>権限</dt><dd>ReadOnly</dd></div><div><dt>発行</dt><dd>2026-10-23 23:15:05</dd></div><div><dt>有効期限</dt><dd>2026-10-24 10:15:05<span class="runtime_text">あと 6 時間</span></dd></div><div><dt>最終使用</dt><dd><span class="null_val">なし</span></dd></div></dl>
+                  </div>
+                  <div class="api_key_card expired">
+                    <div class="api_key_card_head"><div class="api_key_card_label">古い作業用</div><button type="button" class="icon_button danger" title="削除" aria-label="削除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></div>
+                    <dl><div><dt>権限</dt><dd>ReadWrite</dd></div><div><dt>発行</dt><dd>2026-07-16 04:15:05</dd></div><div><dt>有効期限</dt><dd>2026-10-14 04:15:05<span class="runtime_text">期限切れ</span></dd></div><div><dt>最終使用</dt><dd>2026-10-12 04:15:05</dd></div></dl>
+                  </div>
               </div>
             </div>
           </div>

@@ -874,6 +874,19 @@ button.icon_button        { width: 28px; height: 26px; padding: 0; margin: 0; fo
 .key_value       { margin: 6px 0; padding: 6px 8px; background: #ffffff; border: 1px solid #e8e8e8; border-radius: 4px; word-break: break-all; user-select: all; }
 .key_issued_actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 tr.row_expired td { color: #9a9a9a; }
+/* APIキーの一覧: キーごとに 1 枚のカードを縦 1 列に。1 行目に用途のメモとゴミ箱、2 行目に 項目名 中身 の組を横に */
+.api_key_cards        { display: flex; flex-direction: column; gap: 10px; }
+.api_key_card         { border: 1px solid #dcdfe4; border-radius: 8px; padding: 8px 12px 10px; background-color: #ffffff; }
+.api_key_card.expired { opacity: 0.55; }
+.api_key_card.unlimited { border-color: #f0b46a; }
+.api_key_card_head    { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.api_key_card_label   { font-weight: bold; font-size: 11pt; color: #2b2b2b; overflow-wrap: anywhere; min-width: 0; }
+.api_key_card_head .icon_button { flex: 0 0 auto; }
+.api_key_card dl      { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0; font-size: 10pt; }
+.api_key_card dl > div { display: flex; align-items: baseline; gap: 6px; }
+.api_key_card dt      { color: #777777; }
+.api_key_card dd      { margin: 0; color: #2b2b2b; white-space: nowrap; }
+.api_key_card dd .runtime_text { display: inline; margin-left: 6px; }
 
 /* サーバーのタブの書き出しの欄(template_admin.html) */
 .export_bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 10px 14px 0; padding: 8px 12px; border: 1px dashed #d0d0d0; border-radius: 8px; background-color: #fcfcfc; }
