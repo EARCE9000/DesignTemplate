@@ -517,6 +517,20 @@ body {
 }
 
 
+/* ===== 文字のボタンの大きさ(幅 10em・左右の余白 12px。1 行に全角 8 文字まで) =====
+   design.css の button(幅 8em・余白 30px)では、1 行に全角 4〜5 文字しか入らないので、ここで上書きする。
+   ボタンの幅は文字に合わせて広げない(大きさをそろえる)。文字は 1 行で出す。
+   8 文字を超えて 1 行に収まらないボタンには two_lines を付け、2 行に折り返して文字を小さくする(幅は変えない。3 行にしない)。
+   折り返す位置は、意味の切れ目に <wbr> を置いて示す(word-break: keep-all で、ほかの所では割らない)。
+   空白で割らせたくないときは &nbsp; にする。
+     <button type="button" class="entry_button two_lines">既定値に<wbr>リセット</button>
+   2 行でも収まらないときは、名前を短くする。                                                        */
+input[type="button"],
+button                       { width: 10em; padding: 2px 12px; white-space: nowrap; word-break: keep-all; }
+input[type="button"].two_lines,
+button.two_lines             { white-space: normal; font-size: 9pt; line-height: 1.15; padding: 2px 6px; }
+
+
 /* ===== 行内アクション(ダウンロード等の小ボタン) ================= */
 .dl_button {
   display: inline-block;
