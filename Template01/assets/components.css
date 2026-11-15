@@ -529,6 +529,8 @@ input[type="button"],
 button                       { width: 10em; padding: 2px 12px; white-space: nowrap; word-break: keep-all; }
 input[type="button"].two_lines,
 button.two_lines             { white-space: normal; font-size: 9pt; line-height: 1.15; padding: 2px 6px; }
+/* <wbr> は two_lines のときだけ効かせる(1 行のときは折り返さない。文字に合わせた幅の小さなボタンが <wbr> で割れないように) */
+button:not(.two_lines) wbr  { display: none; }
 
 
 /* ===== 行内アクション(ダウンロード等の小ボタン) ================= */
