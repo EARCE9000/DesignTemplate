@@ -531,6 +531,23 @@ input[type="button"].two_lines,
 button.two_lines             { white-space: normal; font-size: 9pt; line-height: 1.15; padding: 2px 6px; }
 /* <wbr> は two_lines のときだけ効かせる(1 行のときは折り返さない。文字に合わせた幅の小さなボタンが <wbr> で割れないように) */
 button:not(.two_lines) wbr  { display: none; }
+/* 画面を移る「一覧へ戻る」「編集」や、モーダルを開く label を、button と同じ大きさ・見た目にする。
+   色は entry_button / cancel_button / caution_button を一緒に付ける。下線は出さない。
+     <a href="…" class="cancel_button link_button">一覧へ戻る</a>
+     <label for="del_modal" class="caution_button link_button">削除</label>                       */
+.link_button {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  width: 10em; height: 40px; padding: 2px 12px; margin: 0;
+  font-size: 14pt; text-align: center; text-decoration: none;
+  white-space: nowrap; word-break: keep-all; border-radius: 10px; cursor: pointer;
+}
+.link_button:hover { color: #2b2b2b; background-color: #ffa500; border-color: #2b2b2b; }
+.link_button.two_lines { white-space: normal; font-size: 9pt; line-height: 1.15; padding: 2px 6px; }
+.link_button:not(.two_lines) wbr { display: none; }
+/* 見出しの行(item_title)の右に置くボタン。見出しの高さに合わせて縦の真ん中にそろえる */
+.title_actions { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; }
+/* 見出しの横のバッジは、見出しの高さに伸ばさない(縦の真ん中に置く) */
+.item_title .status_badge { align-self: center; }
 
 
 /* ===== 行内アクション(ダウンロード等の小ボタン) ================= */
@@ -596,6 +613,7 @@ button:not(.two_lines) wbr  { display: none; }
 
   /* ボタン行: flex_item を縦積み（flexbox.css の flex_container 縦化に追従） */
   .item_action button,
+  .item_action .link_button,
   .item_action input[type="button"] { width: 100% !important; }
 
   /* 見出しの折り返しを許可（db_badge 等が右にはみ出さないよう） */
