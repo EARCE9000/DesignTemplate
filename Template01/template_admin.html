@@ -61,13 +61,16 @@
       サービスの機能に応じたタブ(変換サービス、外部連携、データベースの点検など)は、共通のタブの後ろに足してよい(custom_first で区切る)。
       共通のタブの中身を、足したタブへ移さない。足したタブも、このテンプレートの部品で作る。
       タブの切り替えは JS 不要(ラジオボタン)。サービスで URL に残したいときは ?tab= にしてよい。
-      切断の確認のモーダルは JS 不要(チェックボックス方式。「切断する」を押すと開く)。
+      切断の確認のモーダルは JS 不要(チェックボックス方式。「切断」を押すと開く)。VACUUM の確認のモーダルも同じ(「VACUUM を実行」を押すと開く)。
+      一覧の上の「再読み込み」とサーバーのタブの「再確認」は、回る矢印のアイコンのボタン(icon_button reload_button。読んでいる間は disabled でアイコンが回る)。
     -->
+    <!-- 管理者でない人には、このページを出さない(サービスが先に権限を確認する)。取りこぼして 403 が返ったときだけ、hidden を外して、ページの上に 1 つだけ出す(タブごとに出さない) -->
+    <div class="msg_error admin_gate" hidden>この画面は管理者だけが使用可。管理者の権限が無いため、表示不可。</div>
     <div class="item_group" style="min-width:0;">
       <div class="item_title">
         <div class="title">管理</div>
         <!-- 元の画面へ戻るリンクを、右の端に置く -->
-        <a href="template_menu.html" class="cancel_button" style="margin-left:auto;align-self:center;font-size:10pt;line-height:26px;height:auto;width:auto;padding:2px 14px;text-decoration:none;">元の画面へ戻る</a>
+        <a href="template_menu.html" class="cancel_button admin_back">元の画面へ戻る</a>
       </div>
 
       <div class="tab_set">
@@ -95,7 +98,7 @@
               <button type="submit" class="search_btn">＋ 追加</button>
             </div>
           </form>
-          <div class="result_meta"><span>3 人(管理者 1 人)</span><span style="margin-left:auto"><a href="#" style="font-size:9pt;color:#187FF5;text-decoration:none;"><svg class="inline_icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>読み直す</a></span></div>
+          <div class="result_meta"><span>3 人(管理者 1 人)</span><button type="button" class="icon_button reload_button" title="再読み込み" aria-label="再読み込み"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg></button></div>
           <div>
             <div class="data_table_wrap">
               <table class="data_table">
@@ -103,9 +106,9 @@
                   <tr><th>メールアドレス</th><th>権限</th><th>追加日時</th><th>追加した人</th><th>最終ログイン</th><th>操作</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>admin@example.com <span class="status_badge processing">自分</span></td><td><span class="status_badge processing">管理者</span></td><td style="white-space:nowrap">2026-10-01 10:12:00</td><td>ADMIN_EMAIL(最初の管理者)</td><td style="white-space:nowrap">2026-10-22 21:54:38</td><td class="row_actions"><a href="#" class="icon_button" title="権限を変える" aria-label="権限を変える"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></a></td></tr>
-                  <tr><td>user1@example.com</td><td><span class="status_badge completed">編集可</span></td><td style="white-space:nowrap">2026-10-05 14:30:00</td><td>admin@example.com</td><td style="white-space:nowrap">2026-10-23 08:12:05</td><td class="row_actions"><a href="#" class="icon_button" title="権限を変える" aria-label="権限を変える"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></a><a href="#" class="icon_button danger" title="削除" aria-label="削除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></a></td></tr>
-                  <tr><td>viewer@example.com</td><td><span class="status_badge unknown">閲覧のみ</span></td><td style="white-space:nowrap">2026-10-09 09:02:00</td><td>admin@example.com</td><td style="white-space:nowrap"><span class="null_val">不明</span></td><td class="row_actions"><a href="#" class="icon_button" title="権限を変える" aria-label="権限を変える"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></a><a href="#" class="icon_button danger" title="削除" aria-label="削除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></a></td></tr>
+                  <tr><td>admin@example.com <span class="status_badge processing">自分</span></td><td><span class="status_badge processing">管理者</span></td><td style="white-space:nowrap">2026-10-01 10:12:00</td><td>ADMIN_EMAIL(最初の管理者)</td><td style="white-space:nowrap">2026-10-22 21:54:38</td><td class="row_actions"><a href="#" class="icon_button" title="権限を変更" aria-label="権限を変更"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></a></td></tr>
+                  <tr><td>user1@example.com</td><td><span class="status_badge completed">編集可</span></td><td style="white-space:nowrap">2026-10-05 14:30:00</td><td>admin@example.com</td><td style="white-space:nowrap">2026-10-23 08:12:05</td><td class="row_actions"><a href="#" class="icon_button" title="権限を変更" aria-label="権限を変更"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></a><a href="#" class="icon_button danger" title="削除" aria-label="削除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></a></td></tr>
+                  <tr><td>viewer@example.com</td><td><span class="status_badge unknown">閲覧のみ</span></td><td style="white-space:nowrap">2026-10-09 09:02:00</td><td>admin@example.com</td><td style="white-space:nowrap"><span class="null_val">不明</span></td><td class="row_actions"><a href="#" class="icon_button" title="権限を変更" aria-label="権限を変更"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></a><a href="#" class="icon_button danger" title="削除" aria-label="削除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></a></td></tr>
                 </tbody>
               </table>
             </div>
@@ -117,7 +120,7 @@
         <!--
           利用者ごとに 1 枚のカード。切断するかを、ここだけで判断できる情報量を出す:
           ログイン・最終アクセス・接続元 IP・ブラウザ等(User-Agent を略さず)・期限、いま見ている画面の印、APIキーの名前と権限と最終利用。
-          カードの右上は、文字の付いたボタン「切断する」(場所があるので、アイコンにしない)。押すと確認のモーダル。
+          カードの右上は、文字の付いたボタン「切断」(場所があるので、アイコンにしない)。押すと確認のモーダル。
         -->
         <input type="radio" name="admin_tab" id="tab_sessions" class="tab_toggle">
         <label for="tab_sessions" class="tab_label">セッション</label>
@@ -133,10 +136,10 @@
           </div>
           <!-- 利用者ごとのカード。記録していない値は「不明」(null_val)。下に切断の履歴 -->
           <div class="admin_sessions">
-          <div class="result_meta"><span>セッションか APIキーを持つ利用者 3 人(最終アクセスの新しい順)</span><span style="margin-left:auto"><a href="#" style="font-size:9pt;color:#187FF5;text-decoration:none;"><svg class="inline_icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>読み直す</a></span></div>
+          <div class="result_meta"><span>セッションか APIキーを持つ利用者 3 人(最終アクセスの新しい順)</span><button type="button" class="icon_button reload_button" title="再読み込み" aria-label="再読み込み"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg></button></div>
           <div class="session_list">
             <div class="session_card">
-              <div class="session_head"><span class="session_user">admin@example.com</span> <span class="status_badge processing">自分</span><span class="session_meta">管理者　セッション 1 件 / APIキー 2 件</span><label for="revoke_modal" class="caution_button session_revoke" style="cursor:pointer;border-radius:10px;">切断する</label></div>
+              <div class="session_head"><span class="session_user">admin@example.com</span> <span class="status_badge processing">自分</span><span class="session_meta">管理者　セッション 1 件 / APIキー 2 件</span><label for="revoke_modal" class="caution_button session_revoke" style="cursor:pointer;border-radius:10px;">切断</label></div>
               <div class="data_table_wrap">
                 <table class="session_table">
                   <thead>
@@ -150,7 +153,7 @@
               <div class="session_keys">APIキー 2 件: 手元の作業用(編集可・最終利用 2026-10-08 13:57:12)、AI エージェント用(編集可・最終利用 2026-10-21 22:21:53)</div>
             </div>
             <div class="session_card">
-              <div class="session_head"><span class="session_user">user1@example.com</span><span class="session_meta">編集可　セッション 2 件 / APIキー 1 件</span><label for="revoke_modal" class="caution_button session_revoke" style="cursor:pointer;border-radius:10px;">切断する</label></div>
+              <div class="session_head"><span class="session_user">user1@example.com</span><span class="session_meta">編集可　セッション 2 件 / APIキー 1 件</span><label for="revoke_modal" class="caution_button session_revoke" style="cursor:pointer;border-radius:10px;">切断</label></div>
               <div class="data_table_wrap">
                 <table class="session_table">
                   <thead>
@@ -165,7 +168,7 @@
               <div class="session_keys">APIキー 1 件: 集計の自動化(閲覧のみ・最終利用 2026-10-23 06:00:02)</div>
             </div>
             <div class="session_card">
-              <div class="session_head"><span class="session_user">bot@example.com</span><span class="session_meta">閲覧のみ　セッション 0 件 / APIキー 2 件</span><label for="revoke_modal" class="caution_button session_revoke" style="cursor:pointer;border-radius:10px;">切断する</label></div>
+              <div class="session_head"><span class="session_user">bot@example.com</span><span class="session_meta">閲覧のみ　セッション 0 件 / APIキー 2 件</span><label for="revoke_modal" class="caution_button session_revoke" style="cursor:pointer;border-radius:10px;">切断</label></div>
               <div class="session_keys">ログイン中のセッションなし(APIキーだけで使用)。</div>
               <div class="session_keys">APIキー 2 件: 夜間の取り込み(閲覧のみ・最終利用 2026-10-23 09:15:00)、予備(閲覧のみ・最終利用 なし)</div>
             </div>
@@ -223,7 +226,8 @@
               </table>
             </div>
           </div>
-          <div style="padding:8px 14px"></div>
+          <!-- 続きがあるとき(hasMore)だけ、一覧の下に「さらに表示」を出す -->
+          <div style="padding:8px 14px;text-align:center;"><button type="button" class="search_btn">さらに表示</button></div>
           </div>
         </div>
 
@@ -236,7 +240,8 @@
             部品の脆弱性が見つかったときは、「稼働中の部品の版」と「部品表」で、当てはまるかを確認(版は略さず表示。脆弱性の知らせと、そのまま見比べ可)。
           </div>
           <!--
-            並びは、上に「設定(管理者が変更可)」(このサーバー全体の共通の設定 = API の回数の上限 → サービスが足す物 = 機能の On/Off、サービスの設定の節)、
+            並びは、上に「設定(管理者が変更可)」(このサーバー全体の共通の設定 = API の回数の上限 → ファイルを詰める(VACUUM。データを SQLite に置くサービスだけ)
+            → サービスが足す物 = 機能の On/Off、サービスの設定の節)、
             下に「確認(表示だけ)」(このサーバー → 接続の確認 → セキュリティ設定 → 稼働中の部品の版 → ライブラリ)。版は略さず、コピーできる文字で出す。
             いちばん上に、画面の中身を Markdown で書き出す欄(コピー / ダウンロード)。
           -->
@@ -247,7 +252,7 @@
             <button type="button" class="search_btn">Markdown でコピー</button>
             <button type="button" class="search_btn">Markdown でダウンロード</button>
           </div>
-          <div class="panel_group">設定(管理者が変更可)<span class="panel_section_action"><a href="#" style="font-size:9pt;color:#187FF5;text-decoration:none;"><svg class="inline_icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>再確認</a></span></div>
+          <div class="panel_group">設定(管理者が変更可)<span class="panel_section_action"><button type="button" class="icon_button reload_button" title="再確認" aria-label="再確認"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg></button></span></div>
           <div class="panel_section_title">API の回数の上限<span class="panel_section_action runtime_text">5 分あたりの回数</span></div>
           <div>
             <div class="data_table_wrap">
@@ -257,10 +262,41 @@
                 </thead>
                 <tbody>
                   <tr><td>ログインした人・APIキー(利用者ごと)</td><td style="white-space:nowrap"><input type="number" class="search_input" style="width:8em" min="100" max="100000" value="1000"> 回<div class="runtime_text">100 〜 100000</div></td><td class="runtime_text">環境変数 RATE_LIMIT_AUTHENTICATED</td><td style="white-space:nowrap"><button type="button" class="search_btn">保存</button></td></tr>
-                  <tr><td>ログインしていない呼び出し(IP ごと)</td><td style="white-space:nowrap"><input type="number" class="search_input" style="width:8em" min="10" max="10000" value="200"> 回<div class="runtime_text">10 〜 10000</div></td><td class="runtime_text">この画面で変更(admin@example.com・2026-10-23 12:05:40)</td><td style="white-space:nowrap"><button type="button" class="search_btn">保存</button> <button type="button" class="search_btn">既定に戻す</button></td></tr>
+                  <tr><td>ログインしていない呼び出し(IP ごと)</td><td style="white-space:nowrap"><input type="number" class="search_input" style="width:8em" min="10" max="10000" value="200"> 回<div class="runtime_text">10 〜 10000</div></td><td class="runtime_text">この画面で変更(admin@example.com・2026-10-23 12:05:40)</td><td style="white-space:nowrap"><button type="button" class="search_btn">保存</button> <button type="button" class="search_btn">既定値に<wbr>リセット</button></td></tr>
                 </tbody>
               </table>
             </div>
+          </div>
+          <!--
+            ファイルを詰める(VACUUM)。データを SQLite に置くサービスだけ出す。
+            押すと確認のモーダル → 実行 → メンテナンス中の画面(template_icons.html の見本)。終わって読み直したら、結果を右下のポップアップで知らせる。
+            空きディスクが足りないときは、ボタンを押せなくして(disabled)、表の上に理由を出す(msg_error)。
+          -->
+          <div class="panel_section_title">ファイルを詰める(VACUUM)<span class="panel_section_action"><span class="status_badge completed">前回は成功</span></span></div>
+          <div class="runtime_text vacuum_note">
+            SQLite は行を消しても、空いた所をファイルの中に残すだけで、ファイルは小さくならない。ここで詰めると、空いた所を除いた大きさのファイルに作り直す。<br>
+            詰めている間はメンテナンス中になり、画面も WebAPI も使用不可。大きなファイルだと数分かかる。
+          </div>
+          <div>
+            <div class="data_table_wrap">
+              <table class="data_table">
+                <thead>
+                  <tr><th>項目</th><th>値</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>ファイルの大きさ</td><td>46.0 MB(-wal・-shm を含む)</td></tr>
+                  <tr><td>空いている所(詰めると減る分)</td><td>12.4 MB</td></tr>
+                  <tr><td>詰めた後の見込み</td><td>33.6 MB</td></tr>
+                  <tr><td>空きディスク</td><td>18.2 GB(要る量 92.0 MB)</td></tr>
+                  <tr><td>前回の実行</td><td>2026-10-01 03:10:00(admin@example.com)</td></tr>
+                  <tr><td>前回の結果</td><td>58.1 MB → 31.0 MB(4.2 秒)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="vacuum_actions">
+            <label for="vacuum_modal" class="entry_button two_lines" style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:10em;height:40px;font-size:9pt;line-height:1.15;text-align:center;cursor:pointer;border-radius:10px;">VACUUM&nbsp;を<wbr>実行</label>
+            <span class="runtime_text">空きディスクが足りないときは、押せなくして理由を出す</span>
           </div>
           <div class="panel_section_title">機能の On/Off</div>
           <div>
@@ -434,7 +470,7 @@
           </div>
           <div class="result_meta">
             <span>変換のサービス <span class="status_badge completed">Connected</span> LibreOffice <span class="version_text">25.8.2.2</span></span>
-            <a href="#" style="margin-left:auto;font-size:9pt;color:#187FF5;text-decoration:none;"><svg class="inline_icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>確かめ直す</a>
+            <button type="button" class="icon_button reload_button" title="再確認" aria-label="再確認"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg></button>
           </div>
           <div class="panel_section_title">変換に失敗した物</div>
           <div class="data_table_wrap">
@@ -442,7 +478,7 @@
               <thead><tr><th>名前</th><th>失敗した日時</th><th>理由</th><th>操作</th></tr></thead>
               <tbody>
                 <tr><td>budget.xlsx</td><td style="white-space:nowrap;">2026-10-22 21:10</td><td>変換のサービスへの接続失敗</td>
-                  <td class="row_actions"><a href="#" class="icon_button" title="やり直す" aria-label="やり直す"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></a></td></tr>
+                  <td class="row_actions"><a href="#" class="icon_button" title="再実行" aria-label="再実行"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></a></td></tr>
               </tbody>
             </table>
           </div>
@@ -452,14 +488,30 @@
     </div>
 
     <!-- ===== 切断の確認のモーダル(左にキャンセル、右に実行。止まる物と、元に戻せない物を書く) ===== -->
+    <!-- 見本のモーダルを並べるときは、1 つずつ div で囲む(modal_toggle の後ろの modal_overlay が、すべて開くため) -->
+    <div>
     <input type="checkbox" id="revoke_modal" class="modal_toggle" hidden>
     <div class="modal_overlay">
       <label for="revoke_modal" class="modal_backdrop"></label>
       <div class="modal_box" role="dialog" aria-modal="true">
         <div class="modal_title danger"><span>切断の確認</span><label for="revoke_modal" class="modal_close" title="閉じる" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></label></div>
-        <div class="modal_body">user1@example.com を切断。セッション 2 件と APIキー 1 件が止まる。</div>
-        <div class="modal_actions"><label for="revoke_modal" class="cancel_button" style="display:block;height:40px;padding:2px 30px;font-size:14pt;line-height:34px;text-align:center;border-radius:10px;cursor:pointer;">キャンセル</label><button type="button" class="caution_button">切断する</button></div>
+        <div class="modal_body">「user1@example.com」を切断。<br>ログイン中のセッション 2 件と、APIキー 1 件が止まる(開いている画面への知らせも切る)。<br><b>APIキーは元に戻せない</b>(必要なら、本人が発行し直す)。<br><span class="runtime_text">自分を切断するときは、そのことも書く(この画面のセッションは残る)。</span></div>
+        <div class="modal_actions"><label for="revoke_modal" class="cancel_button" style="display:block;height:40px;padding:2px 30px;font-size:14pt;line-height:34px;text-align:center;border-radius:10px;cursor:pointer;">キャンセル</label><button type="button" class="caution_button">切断</button></div>
       </div>
+    </div>
+    </div>
+
+    <!-- ===== VACUUM の確認のモーダル(重い操作は、止まる物と掛かる時間を書く。左にキャンセル、右に実行) ===== -->
+    <div>
+    <input type="checkbox" id="vacuum_modal" class="modal_toggle" hidden>
+    <div class="modal_overlay">
+      <label for="vacuum_modal" class="modal_backdrop"></label>
+      <div class="modal_box" role="dialog" aria-modal="true">
+        <div class="modal_title"><span>データベースのファイルを詰める(VACUUM)</span><label for="vacuum_modal" class="modal_close" title="閉じる" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></label></div>
+        <div class="modal_body">データベースのファイルを詰める(VACUUM)。<br>終わるまでメンテナンス中になり、画面も WebAPI も使用不可。<br>大きなファイルだと数分かかる。</div>
+        <div class="modal_actions"><label for="vacuum_modal" class="cancel_button" style="display:block;height:40px;padding:2px 30px;font-size:14pt;line-height:34px;text-align:center;border-radius:10px;cursor:pointer;">キャンセル</label><a href="template_icons.html#maintenance" class="entry_button" style="display:block;height:40px;padding:2px 30px;font-size:14pt;line-height:34px;text-align:center;border-radius:10px;text-decoration:none;color:#ffffff;">実行</a></div>
+      </div>
+    </div>
     </div>
 
   </div>

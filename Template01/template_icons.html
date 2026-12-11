@@ -255,6 +255,8 @@
           <li>モーダルは、Esc・枠の外・× で閉じる。開いている間、Tab の移動はモーダルの中に閉じ、閉じたら元の場所へ戻す。重なったときは、いちばん上だけが閉じる。</li>
           <li>確認のモーダルは、左にキャンセル、右に実行(何をするかを書く。「OK」「はい」にしない)。最初にキャンセルを選んでおく(うっかり Enter を押しても実行しない)。ブラウザの confirm / alert は使わない。</li>
           <li>右下のポップアップは、約 6 秒で消え、マウスを乗せている間は残る。押すと対象を開く。APIキー経由の操作は、左の線を紫にする。自分が画面で行った操作は出さない。</li>
+          <li>自分の操作が成功したとき(保存・発行など)も、右下のポップアップで短く知らせる(モーダルにしない)。ほかの人の操作と見分けるため、左の線を緑にする(<code>toast own</code>)。</li>
+          <li>WebAPI が 503 で <code>code</code> が <code>maintenance</code> のときは、画面全体を覆うメンテナンス中の画面を出す(閉じるボタンなし。エラーのモーダルや帯は出さない)。</li>
           <li>ヘッダーのベルで、ポップアップの On / Off。Off のときは、薄く斜線を引く(<code>header_icon_button is_off</code>)。</li>
           <li>コピーのボタンは、押したら文字を「コピーしました」に変え、少しして戻す。</li>
         </ul>
@@ -265,6 +267,7 @@
         <label for="m_apikeys" class="search_btn" style="width:auto;height:auto;cursor:pointer;">APIキーの管理</label>
         <label for="m_apikeys_issued" class="search_btn" style="width:auto;height:auto;cursor:pointer;">APIキーの管理(発行した直後)</label>
         <label for="m_history" class="search_btn" style="width:auto;height:auto;cursor:pointer;">自分の操作の履歴</label>
+        <label for="m_maintenance" class="search_btn" style="width:auto;height:auto;cursor:pointer;">メンテナンス中の画面</label>
       </div>
       <div style="padding:0 14px 14px;display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;">
         <div>
@@ -278,6 +281,9 @@
               <div class="toast_head">admin@example.com(APIキー)</div>
               <div class="toast_body">「夜間の取り込み結果.csv」を登録</div>
             </a>
+            <div class="toast own">
+              <div class="toast_body">「報告書.md」を保存しました</div>
+            </div>
           </div>
         </div>
         <div>
@@ -297,6 +303,28 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- ===== メンテナンス中の画面(見本。JS 不要のチェックボックス方式で開く。本物は閉じるボタンも枠の外で閉じる動きも無い) ===== -->
+    <!-- 出すとき: WebAPI が 503 で code が maintenance のとき(開いたときの最初の確認も含む)。管理者が VACUUM を始めたときは、すぐに出す。 -->
+    <!-- 終わりの待ち方: webapi/maintenance(認証なし)を 3 秒ごとに見て、maintenance が false になったら画面ごと読み直す。 -->
+    <div id="maintenance">
+    <input type="checkbox" id="m_maintenance" class="modal_toggle" hidden>
+    <style>
+      /* 見本だけの開き閉め(チェックボックスで出す)。本物は、スクリプトで maintenance_overlay を body に足す */
+      #maintenance .maintenance_overlay { display: none; cursor: default; }
+      #maintenance .modal_toggle:checked ~ .maintenance_overlay { display: flex; }
+    </style>
+    <label for="m_maintenance" class="maintenance_overlay">
+      <span class="maintenance_box">
+        <span class="maintenance_title" style="display:block;">メンテナンス中</span>
+        <span class="maintenance_body" style="display:block;">データベースのメンテナンス中です
+※数分かかることがあります。
+
+完了すると自動で画面を読み直します。</span>
+        <span class="form_hint" style="display:block;margin-top:14px;">(見本: 押すと閉じる。本物には閉じる手段を置かない)</span>
+      </span>
+    </label>
     </div>
 
     <div class="item_group" style="min-width:0;">

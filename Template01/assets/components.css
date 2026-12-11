@@ -870,6 +870,9 @@ button.icon_button        { width: 28px; height: 26px; padding: 0; margin: 0; fo
                 box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25); font-size: 10pt; border-left: 4px solid #ee7800; }
 .toast:hover  { background-color: #3a3a3a; }
 .toast.via_api_key { border-left-color: #5a4498; }
+/* 自分の操作の成功(保存しました など)。ほかの人の操作の知らせと見分けるため、緑の線にする。押しても何も開かない */
+.toast.own    { border-left-color: #2e9e4f; cursor: default; }
+.toast.own:hover { background-color: #2b2b2b; }
 .toast_head   { font-size: 9pt; color: #cfcfcf; margin-bottom: 2px; word-break: break-all; }
 .toast_body   { word-break: break-all; }
 
@@ -909,3 +912,34 @@ tr.row_expired td { color: #9a9a9a; }
 .export_bar > span:first-child { flex: 1; min-width: 14em; }
 .export_bar label { display: inline-flex; align-items: center; gap: 4px; }
 
+/* ===== 一覧の上の「再読み込み」(回る矢印のアイコンのボタン。title と aria-label は「再読み込み」) =====
+   result_meta の右端に置く。押したら、その一覧だけを読み直す(ページ全体は読み込み直さない)。
+   読んでいる間は disabled にして二度押しを受けず、アイコンを回す。
+     <button type="button" class="icon_button reload_button" title="再読み込み" aria-label="再読み込み"><svg>…</svg></button>   */
+.icon_button.reload_button:disabled     { color: #ee7800; border-color: #f3c38b; background-color: #fff8ef; cursor: progress; }
+.icon_button.reload_button:disabled svg { animation: reload_spin 0.9s linear infinite; }
+@keyframes reload_spin { to { transform: rotate(360deg); } }
+.result_meta .reload_button { margin-left: auto; }
+
+/* ===== 管理の画面の部品(template_admin.html) ===== */
+/* 見出しの右の端の「元の画面へ戻る」 */
+.admin_back { margin-left: auto; align-self: center; font-size: 10pt; line-height: 26px; height: auto; width: auto; padding: 2px 14px; text-decoration: none; }
+/* 管理者でないのに開いた(403)ときの知らせ。ページの上に 1 つだけ出す(タブごとに出さない) */
+.admin_gate { margin: 0 0 12px; }
+/* サーバーのタブの、ファイルを詰める(VACUUM)の節。説明 → 足りないときの理由 → 表 → 実行のボタン */
+.vacuum_note    { padding: 4px 14px; }
+.vacuum_actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 14px 12px; }
+.vacuum_actions button { margin: 0; }
+
+/* ===== メンテナンス中の画面(WebAPI が 503 maintenance を返したとき。画面全体を覆う) =====
+   閉じるボタンは置かない(何も使えないため)。webapi/maintenance を 3 秒ごとに見て、終わったら画面ごと読み直す。
+   文は「データベースのメンテナンス中です」「※数分かかることがあります。」(1 行あける)「完了すると自動で画面を読み直します。」
+     <div class="maintenance_overlay"><div class="maintenance_box">
+       <div class="maintenance_title">メンテナンス中</div>
+       <div class="maintenance_body">データベースのメンテナンス中です\n※数分かかることがあります。\n\n完了すると自動で画面を読み直します。</div>
+     </div></div>   */
+.maintenance_overlay { position: fixed; inset: 0; z-index: 3000; background: rgba(244, 244, 244, 0.96); display: flex; align-items: flex-start; justify-content: center; }
+.maintenance_box     { margin-top: 15vh; width: min(520px, calc(100vw - 32px)); box-sizing: border-box; padding: 28px 32px; background-color: #ffffff;
+                       border-radius: 10px; border-top: 6px solid #ee7800; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); }
+.maintenance_title   { font-size: 18pt; font-weight: bold; color: #2b2b2b; margin-bottom: 12px; }
+.maintenance_body    { font-size: 11pt; line-height: 1.7; color: #2b2b2b; white-space: pre-line; }
