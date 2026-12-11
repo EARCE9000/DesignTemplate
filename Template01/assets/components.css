@@ -544,6 +544,12 @@ button:not(.two_lines) wbr  { display: none; }
 .link_button:hover { color: #2b2b2b; background-color: #ffa500; border-color: #2b2b2b; }
 .link_button.two_lines { white-space: normal; font-size: 9pt; line-height: 1.15; padding: 2px 6px; }
 .link_button:not(.two_lines) wbr { display: none; }
+/* 画面の下のボタン(フォーム・確認・詳細)。左の端に戻る側(cancel_button)、右の端に進む側(entry_button)。
+   確認のモーダル(modal_actions)と同じ考え方で、2 つを左右の端に離す(隣り合わせにすると押し間違えるため)。
+   ボタンが 1 つだけのときは、右の端に付く。                                                        */
+.page_actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; }
+.page_actions > :only-child { margin-left: auto; }
+.page_actions button { margin: 0; }
 /* 見出しの行(item_title)の右に置くボタン。見出しの高さに合わせて縦の真ん中にそろえる */
 .title_actions { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; }
 /* 見出しの横のバッジは、見出しの高さに伸ばさない(縦の真ん中に置く) */
@@ -615,6 +621,10 @@ button:not(.two_lines) wbr  { display: none; }
   .item_action button,
   .item_action .link_button,
   .item_action input[type="button"] { width: 100% !important; }
+  /* 画面の下のボタン: 左右の端のまま、2 つで幅を分ける(縦に積まない) */
+  .page_actions { padding: 10px 6px; }
+  .page_actions > button,
+  .page_actions > .link_button { flex: 1 1 0; width: auto; min-width: 0; }
 
   /* 見出しの折り返しを許可（db_badge 等が右にはみ出さないよう） */
   .item_title .title { white-space: normal; }
