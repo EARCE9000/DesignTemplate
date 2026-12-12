@@ -449,6 +449,15 @@
               リクエストヘッダーに <code>Authorization: Bearer &lt;キー&gt;</code> を付けて呼びます。<br>
               自分が発行したキーだけ、ここに出ます(見る・消す)。
             </div>
+            <!-- 発行した直後の欄は、説明のすぐ下(発行の欄の上)に、緑の枠で出す。閉じたら消える -->
+            <div>
+              <div class="key_issued">
+                <div><b>発行しました。このキーは二度と表示されないので、必ずコピーしてください。</b></div>
+                <div class="key_value version_text">svc_15f853kcgjlc134lkv1x5q</div>
+                <div class="runtime_text">有効期限: 2027-10-24 04:15:51 / 権限: ReadWrite</div>
+                <div class="key_issued_actions"><button type="button" class="search_btn">APIキーをコピー</button><button type="button" class="search_btn primary">AIチャット用にコピー</button></div>
+              </div>
+            </div>
             <div>
               <div class="key_form">
                 <label>
@@ -464,14 +473,6 @@
               </div>
               <div class="key_form_hint">ReadOnly でできることに加えて、追加・書き換え・削除ができます。漏れたときの影響が大きいので、要るときだけ短い期限で。</div>
               <div class="key_form_hint">失効: 2027-10-24 04:15:50<span class="key_warn"><svg class="state_icon warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>長い期限。漏れたときの被害が長く続く。切れる前に発行し直す</span></div>
-            </div>
-            <div>
-              <div class="key_issued">
-                <div><b>発行しました。このキーは二度と表示されないので、必ずコピーしてください。</b></div>
-                <div class="key_value version_text">svc_15f853kcgjlc134lkv1x5q</div>
-                <div class="runtime_text">有効期限: 2027-10-24 04:15:51 / 権限: ReadWrite</div>
-                <div class="key_issued_actions"><button type="button" class="search_btn">APIキーをコピー</button><button type="button" class="search_btn primary">AIチャット用にコピー</button></div>
-              </div>
             </div>
             <div>
               <!-- 期限の切れたキーが 1 本以上あるときだけ出す。ゴミ箱で、自分の期限切れのキーをまとめて消す -->

@@ -920,7 +920,8 @@ button.icon_button        { width: 28px; height: 26px; padding: 0; margin: 0; fo
 .key_issue       { width: auto !important; height: auto !important; padding: 6px 22px !important; font-size: 10pt !important; }
 .key_form_hint   { margin: 6px 0 12px; font-size: 9pt; color: #555555; display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .key_warn        { color: #b05000; }
-.key_issued      { margin: 0 0 12px; padding: 10px 12px; border: 1px solid #f5c88a; background-color: #fff8ec; border-radius: 8px; }
+/* 発行した直後の欄。説明のすぐ下(発行の欄の上)に、緑の枠で出す */
+.key_issued      { margin: 0 0 12px; padding: 10px 12px; border: 1px solid #8fcf9f; background-color: #eef8f0; border-radius: 8px; }
 .key_value       { margin: 6px 0; padding: 6px 8px; background: #ffffff; border: 1px solid #e8e8e8; border-radius: 4px; word-break: break-all; user-select: all; }
 .key_issued_actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 tr.row_expired td { color: #9a9a9a; }
