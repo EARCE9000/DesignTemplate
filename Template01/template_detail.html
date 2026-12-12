@@ -189,6 +189,17 @@
           リクエストヘッダーに <code>Authorization: Bearer &lt;キー&gt;</code> を付けて呼びます。<br>
           自分が発行したキーだけ、ここに出ます(見る・消す)。
         </div>
+        <!-- 発行した直後の欄。説明のすぐ下(発行の欄の上)に、緑の枠で出す。閉じたら消える。
+             見本は「発行」を押すと出る(JS 不要のチェックボックス key_issued_toggle)。本番は、発行に成功したら出す -->
+        <input type="checkbox" id="m_apikeys_issued_demo" class="key_issued_toggle" hidden>
+        <div class="key_issued_wrap">
+          <div class="key_issued">
+            <div><b>発行しました。このキーは二度と表示されないので、必ずコピーしてください。</b></div>
+            <div class="key_value version_text">svc_15f853kcgjlc134lkv1x5q</div>
+            <div class="runtime_text">有効期限: 2026-10-24 16:15:28 / 権限: ReadOnly</div>
+            <div class="key_issued_actions"><button type="button" class="search_btn">APIキーをコピー</button><button type="button" class="search_btn primary">AIチャット用にコピー</button></div>
+          </div>
+        </div>
         <div>
           <div class="key_form">
             <label>
@@ -200,7 +211,7 @@
               <select class="search_input"><option value="readonly" selected="">ReadOnly</option><option value="readwrite">ReadWrite</option></select>
             </label>
             <label class="key_form_memo">用途のメモ <input type="text" class="search_input" maxlength="100" placeholder="例) AI エージェント用"></label>
-            <button type="button" class="entry_button key_issue">発行</button>
+            <label for="m_apikeys_issued_demo" class="entry_button link_button key_issue">発行</label>
           </div>
           <!-- 選んだ権限で何ができるか・どんな用事向けかを 1〜2 行。権限を変えたら、その場で入れ替える -->
           <div class="key_form_hint">一覧と中身を見るだけです(GET だけ)。調べもの・書き出しに。</div>

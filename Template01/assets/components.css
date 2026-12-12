@@ -924,6 +924,11 @@ button.icon_button        { width: 28px; height: 26px; padding: 0; margin: 0; fo
 .key_issued      { margin: 0 0 12px; padding: 10px 12px; border: 1px solid #8fcf9f; background-color: #eef8f0; border-radius: 8px; }
 .key_value       { margin: 6px 0; padding: 6px 8px; background: #ffffff; border: 1px solid #e8e8e8; border-radius: 4px; word-break: break-all; user-select: all; }
 .key_issued_actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+/* 見本の「発行」(JS 不要)。押すと、説明の下に発行した直後の欄を出す。本番は、発行に成功したら出す */
+.key_issued_wrap { display: none; }
+.key_issued_toggle:checked ~ .key_issued_wrap { display: block; }
+.key_form label.key_issue { flex-direction: row; gap: 0; color: #ffffff; }
+.key_form label.key_issue:hover { color: #2b2b2b; }
 tr.row_expired td { color: #9a9a9a; }
 /* APIキーの一覧: キーごとに 1 枚のカードを縦 1 列に。1 行目に用途のメモとゴミ箱、2 行目に 項目名 中身 の組を横に */
 .api_key_cards        { display: flex; flex-direction: column; gap: 10px; }
