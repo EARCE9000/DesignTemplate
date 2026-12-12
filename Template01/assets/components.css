@@ -980,3 +980,43 @@ tr.row_expired td { color: #9a9a9a; }
                        border-radius: 10px; border-top: 6px solid #ee7800; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); }
 .maintenance_title   { font-size: 18pt; font-weight: bold; color: #2b2b2b; margin-bottom: 12px; }
 .maintenance_body    { font-size: 11pt; line-height: 1.7; color: #2b2b2b; white-space: pre-line; }
+
+/* ===== メニューバーの右端と、いま見ている画面 ===================== */
+/* 「ツール」はメニューバーの右端に寄せる(データを見る画面と分ける)。狭い幅では折り返す */
+.flex_menubar { flex-wrap: wrap; }
+.flex_menubar a.menubar_right { margin-left: auto; }
+.flex_menubar a.current { color: #ee7800; box-shadow: inset 0 -3px 0 #ee7800; }
+
+/* ===== ツール(AI エージェント用の Skill と、公式ツールの案内。見本は template_tools.html) ===== */
+.tool_lead { padding: 4px 14px 8px; font-size: 10pt; color: #444444; line-height: 1.7; }
+/* 使うエージェント(見本は JS 不要のラジオ方式。agent_radio を中身より前に置く) */
+.agent_row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 14px 12px; }
+.agent_row_label { font-size: 9pt; color: #777777; margin-right: 4px; }
+.agent_btn { display: inline-block; padding: 4px 12px; font-size: 10pt; color: #555555; background: #ffffff; border: 1px solid #d0d0d0; border-radius: 6px; cursor: pointer; }
+.agent_btn:hover { color: #ee7800; border-color: #ee7800; }
+.agent_radio.claude:checked ~ * .agent_btn.claude,
+.agent_radio.codex:checked ~ * .agent_btn.codex,
+.agent_radio.antigravity:checked ~ * .agent_btn.antigravity { color: #187FF5; background: #eaf2ff; border-color: #187FF5; font-weight: bold; }
+/* 選んだエージェントの分だけ出す(既定は Claude Code) */
+.for_codex, .for_antigravity { display: none; }
+.agent_radio.codex:checked ~ * .for_claude,
+.agent_radio.antigravity:checked ~ * .for_claude { display: none; }
+.agent_radio.codex:checked ~ * .for_codex,
+.agent_radio.antigravity:checked ~ * .for_antigravity { display: revert; }
+/* Skill・公式ツールの枠。縦に並べる */
+.tool_card { margin-top: 12px; }
+.tool_version { margin-left: auto; align-self: center; font-size: 9pt; color: #888888; }
+.tool_badge { margin-left: auto; align-self: center; font-size: 8pt; font-weight: bold; color: #187FF5; background: #eaf2ff; border: 1px solid #bcd3fb; border-radius: 10px; padding: 1px 8px; }
+.tool_body { padding: 4px 14px 12px; font-size: 10pt; line-height: 1.7; }
+.tool_intro { margin-bottom: 10px; }
+.tool_actions { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 4px 0 12px; }
+.tool_actions button { margin: 0; }
+.tool_actions .inline_icon { width: 1em; height: 1em; margin-left: 4px; }
+.tool_steps_title { font-weight: bold; margin-bottom: 2px; }
+.tool_steps ol { margin: 0; padding-left: 1.6em; }
+.tool_manual { margin-top: 10px; border-top: 1px solid #e8e8e8; padding-top: 8px; }
+.tool_manual summary { cursor: pointer; font-weight: bold; }
+.tool_manual_body { padding: 6px 0 0; }
+.tool_download { display: inline-block; margin: 4px 0 8px; color: #187FF5; }
+.tool_body code { background: #f6f6f6; border: 1px solid #e0e0e0; border-radius: 3px; padding: 0 4px; }
+.tool_body pre { margin: 4px 0; padding: 6px 8px; background: #f6f6f6; border: 1px solid #e0e0e0; border-radius: 4px; white-space: pre-wrap; word-break: break-all; font-size: 9pt; }

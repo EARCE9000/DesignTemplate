@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<!--
+  テンプレート: ツール(AI エージェント用の Skill と、公式の CLI などの案内)
+  用途: メニューバーの右端の「ツール」から開く。Skill の登録依頼文のコピー・APIキーの発行・登録の手順・ZIP のダウンロードを並べる。
+  決まりは「共通アーキテクチャ: AI 向けクライアントの配布」の 3.2。Skill を配らないサービスは、この画面もメニューバーの「ツール」も置かない。
+  差し替え箇所は {{ }} で示す。Skill が 2 つ以上なら、Skill の枠を縦に並べる。公式ツールの枠は、案内する物があるときだけ。
+
+  Copyright (c) 2026 EARCE.NET (code & design)
+  License: MIT License - see LICENSE
+  Source: https://github.com/EARCE9000/DesignTemplate (published on GitHub)
+-->
+<html lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>ツール | ToolKit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- 土台CSS(順番厳守): レイアウト → 基本スタイル → 共通部品 -->
+<link rel="stylesheet" href="./assets/flexbox.css" type="text/css">
+<link rel="stylesheet" href="./assets/design.css" type="text/css">
+<link rel="stylesheet" href="./assets/components.css" type="text/css">
+</head>
+<body>
+
+<!-- ===== ヘッダ(黒帯・ユーザー情報/ログアウト) ===== -->
+<div class="header">
+  <div class="header_title">{{システム名}}</div>
+  <!-- 開発モードのしるし。開発モードのときだけ hidden を外し、.header に dev_mode を付ける(見た目は template_icons.html)。題字の要素の外に置く -->
+  <span class="dev_mode_badge" hidden title="認証を切って動いている(AUTH_DISABLED)。誰でも管理者として入れる。本番では設定しない"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>開発モード</span>
+  <!-- たまにしか使わない機能は右上にアイコンで並べる(title がツールチップになる) -->
+  <!-- 並べる順: APIキー → 通知 → 管理 → 操作履歴 → ログアウト(ログアウトは常に右端)。無い機能は詰め、権限のない利用者にはボタンごと出さない -->
+  <!-- APIキー(鍵)と操作履歴(時計)は、押すとこの画面の中で広いモーダルを開く(ページの下の m_apikeys・m_history。ほかの画面へは移らない)。管理(歯車)だけは管理の画面へ移る -->
+  <!-- アイコン出典: Feather Icons (MIT) key / bell / settings / log-out、Lucide (ISC) history — THIRD_PARTY_NOTICES.md 参照 -->
+  <div class="header_actions">
+    <span class="header_user">{{ユーザー名}}</span>
+    <label for="m_apikeys" class="header_icon_button" title="APIキー管理" aria-label="APIキー管理" style="cursor:pointer;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+    </label>
+    <!-- 通知(ベル)は、右下のポップアップの On / Off。押すたびに切り替わり、Off のときは薄く斜線(見本は JS 不要のチェックボックス方式)。
+         本番は、押したら header_icon_button に is_off を付け外しし、title(「通知: On(押すと Off)」/「通知: Off(押すと On)」)と aria-pressed も入れ替える。選んだ値は覚えておく -->
+    <input type="checkbox" id="h_notify_off" class="notify_toggle" hidden>
+    <label for="h_notify_off" class="header_icon_button" title="通知の On / Off" aria-label="通知" style="cursor:pointer;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+    </label>
+    <a href="template_admin.html" class="header_icon_button" title="管理" aria-label="管理">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </a>
+    <label for="m_history" class="header_icon_button" title="操作履歴" aria-label="操作履歴" style="cursor:pointer;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>
+    </label>
+    <!-- ログアウトは、確認のモーダルを出さずに、押したらすぐ切る。本番は href="./logout"(サービスのセッションを捨てて、トップへ戻す。
+         IdP のログインは残るので、トップからそのまま入り直せる)。見本は、トップの代わりにメニュー(template_menu.html)へ移る -->
+    <a href="template_menu.html" class="header_icon_button" title="ログアウト" aria-label="ログアウト">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- ===== メニューバー(パンくず) ===== -->
+<div class="flex_menubar">
+  <a href="template_menu.html"><svg class="inline_icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>ホーム</a>
+  <a href="template_tools.html" class="menubar_right current" aria-current="page">ツール</a>
+</div>
+
+<!-- ===== 本文 ===== -->
+<div class="flex_container">
+  <div class="flex_main">
+
+    <!-- 使うエージェントの選択(見本は JS 不要のラジオ方式)。選んだエージェントに合わせて、手順と展開する場所(for_claude / for_codex / for_antigravity)を入れ替える。
+         ラジオは、入れ替える中身より前に、同じ親の中に置く。本番は、選んだエージェントをブラウザに覚えておく(キーは <サービス名>.skillAgent) -->
+    <input type="radio" name="tool_agent" id="tool_agent_claude" class="agent_radio claude" checked hidden>
+    <input type="radio" name="tool_agent" id="tool_agent_codex" class="agent_radio codex" hidden>
+    <input type="radio" name="tool_agent" id="tool_agent_antigravity" class="agent_radio antigravity" hidden>
+
+    <div class="item_group" style="min-width:0;">
+      <div class="item_title"><div class="title">ツール</div></div>
+      <div class="tool_lead">
+        {{サービス名}} を AI エージェント(Claude Code・Codex・Antigravity)から使うための道具です。<br>
+        Skill は、エージェントに登録すると、話しかけるだけでサービスを操作できるようになります。形は共通なので、どのエージェントでも同じ ZIP を使えます(置く場所だけが違います)。<br>
+        「公式ツール」は、提供元が配っている CLI などです。入れ方と使い始め方を案内します。
+      </div>
+      <div class="agent_row">
+        <span class="agent_row_label">使うエージェント</span>
+        <label for="tool_agent_claude" class="agent_btn claude">Claude Code</label>
+        <label for="tool_agent_codex" class="agent_btn codex">Codex</label>
+        <label for="tool_agent_antigravity" class="agent_btn antigravity">Antigravity</label>
+      </div>
+    </div>
+
+    <!-- ===== Skill の枠。Skill が 2 つ以上あるサービスは、Skill ごとに同じ枠を縦に並べる ===== -->
+    <div class="item_group tool_card" style="min-width:0;">
+      <div class="item_title">
+        <div class="title">{{サービス名}} の Skill</div>
+        <span class="tool_version version_text" title="配っている版">v1.5.0</span>
+      </div>
+      <div class="tool_body">
+        <!-- 何ができるか → 話しかけ方の例 → できないこと(見るだけ、など)の順に、短く -->
+        <div class="tool_intro">
+          「〜の一覧を見せて」「〜を探して」「これを登録して」のように話しかけると、エージェントが同梱のクライアント(Python か Node.js)で {{サービス名}} を読み書きします。<br>
+          読むだけなら ReadOnly のキー、足す・直すなら ReadWrite のキーを渡します。削除・設定・利用者の管理はできません(画面で行います)。
+        </div>
+        <!-- 「登録依頼文をコピー」がいちばん目立つボタン。押すと 30 分だけ使える取得用の URL を発行し、URL・置く場所・接続先を入れた依頼文をコピーする(平文の APIキーは入れない)。
+             「APIキーを発行」は、ヘッダの鍵と同じ APIキーの管理のモーダルを開く(ページを移らない) -->
+        <div class="tool_actions">
+          <button type="button" class="entry_button two_lines">登録依頼文を<wbr>コピー</button>
+          <label for="m_apikeys" class="cancel_button link_button">APIキーを発行</label>
+        </div>
+        <div class="tool_steps">
+          <div class="tool_steps_title">登録の手順</div>
+          <ol>
+            <li>「登録依頼文をコピー」を押し、<span class="for_claude">Claude Code</span><span class="for_codex">Codex</span><span class="for_antigravity">Antigravity</span> のチャットに貼って送ります。<b>ZIP の保存や添付は要りません</b>(依頼文の中の取得用の URL から、エージェントが自分で取ってきて入れます)。URL は 30 分で使えなくなるので、過ぎたらコピーし直します。</li>
+            <li>エージェントが APIキーを尋ねてくるので、「APIキーを発行」で発行したキーを、示されたコマンドで登録します(キーはチャットに貼りません)。</li>
+            <li><span class="for_claude">新しいセッションを始めて</span><span class="for_codex">Codex を起動し直して</span><span class="for_antigravity">Antigravity で新しい会話を始めて</span>、「{{サービス名}} で〜を見せて」と話しかけ、動くことを確かめます。</li>
+          </ol>
+        </div>
+        <!-- AI がサービスに届かない環境のための、ZIP のダウンロードと手で入れる手順。折りたたんで、いちばん下に置く -->
+        <details class="tool_manual">
+          <summary>ZIP を自分で渡す・手で登録する場合</summary>
+          <div class="tool_manual_body">
+            <div>AI が {{サービス名}} に届かない環境や、AI の通信が制限されている場合は、ここから保存してチャットに添付するか、手で登録します。</div>
+            <a href="#" class="tool_download" download>Skill の ZIP をダウンロード({{名前}}-skill.zip)</a>
+            <div>手で登録する場合は、ZIP を次の場所に展開します(上: macOS・Linux、下: Windows PowerShell)。</div>
+            <pre class="for_claude">unzip {{名前}}-skill.zip -d ~/.claude/skills/</pre>
+            <pre class="for_claude">Expand-Archive {{名前}}-skill.zip -DestinationPath "$env:USERPROFILE\.claude\skills"</pre>
+            <pre class="for_codex">unzip {{名前}}-skill.zip -d ~/.agents/skills/</pre>
+            <pre class="for_codex">Expand-Archive {{名前}}-skill.zip -DestinationPath "$env:USERPROFILE\.agents\skills"</pre>
+            <pre class="for_antigravity">unzip {{名前}}-skill.zip -d ~/.gemini/config/skills/</pre>
+            <pre class="for_antigravity">Expand-Archive {{名前}}-skill.zip -DestinationPath "$env:USERPROFILE\.gemini\config\skills"</pre>
+            <div>APIキーの登録だけを自分で行う場合は、端末で次を実行し、入力欄にキーを貼り付けます。</div>
+            <pre class="for_claude">python ~/.claude/skills/{{名前}}/scripts/{{名前}}_client.py setup --base-url {{接続先のベース URL}}</pre>
+            <pre class="for_codex">python ~/.agents/skills/{{名前}}/scripts/{{名前}}_client.py setup --base-url {{接続先のベース URL}}</pre>
+            <pre class="for_antigravity">python ~/.gemini/config/skills/{{名前}}/scripts/{{名前}}_client.py setup --base-url {{接続先のベース URL}}</pre>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- ===== 公式ツールの枠(提供元の CLI などを案内する。持つサービスだけ)。このサービスでは配らず、入れ方と使い始め方だけを示す ===== -->
+    <div class="item_group tool_card" style="min-width:0;">
+      <div class="item_title">
+        <div class="title">{{公式ツールの名前}}</div>
+        <span class="tool_badge">公式ツール</span>
+      </div>
+      <div class="tool_body">
+        <div class="tool_intro">
+          提供元が配っている CLI(<code>{{コマンド名}}</code>)を入れると、「〜を作って」「〜を見せて」と話しかけて {{相手のサービス}} を操作できます。ログインはブラウザで行うので、トークンをチャットに貼る必要はありません。<br>
+          <b>できないこと</b>(ファイルの添付など)があれば、ここに 1 行で書きます。
+        </div>
+        <!-- 公式の手順は、提供元のページを別のタブで開く(rel="noopener"。枠から出る矢印を添える) -->
+        <div class="tool_actions">
+          <button type="button" class="entry_button two_lines">登録依頼文を<wbr>コピー</button>
+          <a href="#" class="cancel_button link_button" target="_blank" rel="noopener">公式の手順<svg class="inline_icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+        </div>
+        <div class="tool_steps">
+          <div class="tool_steps_title">登録の手順</div>
+          <ol>
+            <li>「登録依頼文をコピー」を押し、<span class="for_claude">Claude Code</span><span class="for_codex">Codex</span><span class="for_antigravity">Antigravity</span> のチャットに貼って送ります。エージェントが、CLI が入っているかを確かめ、無ければ入れ方を示します。</li>
+            <li>エージェントが示すログインのコマンド(<code>{{コマンド名}} auth login</code> など)を端末で実行し、ブラウザでログインします。</li>
+            <li>「{{相手のサービス}} の〜を見せて」と話しかけ、動くことを確かめます。</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== ヘッダの鍵と時計で開くモーダル(JS 不要のチェックボックス方式の見本)。modal_toggle の後ろの modal_overlay がすべて開くので、1 つずつ div で囲む。
+     APIキーを発行した直後の見た目は template_icons.html の「APIキーの管理(発行した直後)」 ===== -->
+<div>
+  <input type="checkbox" id="m_apikeys" class="modal_toggle" hidden>
+  <div class="modal_overlay">
+    <label for="m_apikeys" class="modal_backdrop"></label>
+    <div class="modal_box modal_wide" role="dialog" aria-modal="true">
+      <div class="modal_title"><span>APIキーの管理</span><label for="m_apikeys" class="modal_close" title="閉じる" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></label></div>
+      <div class="modal_body">
+        <!-- 冒頭の説明は短く: 何のためのキーか → 付け方 → 自分のキーだけ出ること → サービスに固有の注意(あれば 1 行)。権限ごとの説明は、選んだときに出す -->
+        <div class="panel_note">
+          AI エージェントやスクリプトが、ブラウザのログイン無しで WebAPI(<code>…/webapi/…</code>)を呼ぶためのキーです。<br>
+          リクエストヘッダーに <code>Authorization: Bearer &lt;キー&gt;</code> を付けて呼びます。<br>
+          自分が発行したキーだけ、ここに出ます(見る・消す)。
+        </div>
+        <!-- 発行した直後の欄。説明のすぐ下(発行の欄の上)に、緑の枠で出す。閉じたら消える。
+             見本は「発行」を押すと出る(JS 不要のチェックボックス key_issued_toggle)。本番は、発行に成功したら出す -->
+        <input type="checkbox" id="m_apikeys_issued_demo" class="key_issued_toggle" hidden>
+        <div class="key_issued_wrap">
+          <div class="key_issued">
+            <div><b>発行しました。このキーは二度と表示されないので、必ずコピーしてください。</b></div>
+            <div class="key_value version_text">svc_15f853kcgjlc134lkv1x5q</div>
+            <div class="runtime_text">有効期限: 2026-10-24 16:15:28 / 権限: ReadOnly</div>
+            <div class="key_issued_actions"><button type="button" class="search_btn">APIキーをコピー</button><button type="button" class="search_btn primary">AIチャット用にコピー</button></div>
+          </div>
+        </div>
+        <div>
+          <div class="key_form">
+            <label>
+              期限
+              <select class="search_input"><option value="today" selected="">当日限り(既定)</option><option value="30d">30 日</option><option value="90d">90 日</option><option value="1y">1 年</option><option value="none">無期限(readonly だけ。イントラネットのサーバー間の通信用)</option></select>
+            </label>
+            <label>
+              権限
+              <select class="search_input"><option value="readonly" selected="">ReadOnly</option><option value="readwrite">ReadWrite</option></select>
+            </label>
+            <label class="key_form_memo">用途のメモ <input type="text" class="search_input" maxlength="100" placeholder="例) AI エージェント用"></label>
+            <label for="m_apikeys_issued_demo" class="entry_button link_button key_issue">発行</label>
+          </div>
+          <!-- 選んだ権限で何ができるか・どんな用事向けかを 1〜2 行。権限を変えたら、その場で入れ替える -->
+          <div class="key_form_hint">一覧と中身を見るだけです(GET だけ)。調べもの・書き出しに。</div>
+          <div class="key_form_hint">失効: 2026-10-24 16:15:28</div>
+        </div>
+        <div>
+          <!-- 期限の切れたキーが 1 本以上あるときだけ出す。ゴミ箱で、自分の期限切れのキーをまとめて消す -->
+          <div class="result_meta"><span style="margin-left:auto">期限切れのキー: 1 本</span><button type="button" class="icon_button danger" title="期限切れのキーをまとめて削除" aria-label="期限切れのキーをまとめて削除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></div>
+            <!-- キーごとに 1 枚のカードを縦 1 列に。1 行目に用途のメモとゴミ箱、2 行目に 権限・発行・有効期限・最終使用(サービスに固有の項目は権限の後ろ)。期限の長い物が先、切れた物は薄く(expired)後、無期限は枠の色(unlimited) -->
+          <div class="api_key_cards">
+              <div class="api_key_card unlimited">
+                <div class="api_key_card_head"><div class="api_key_card_label">夜間の取り込み</div><button type="button" class="icon_button danger" title="削除" aria-label="削除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></div>
+                <dl><div><dt>権限</dt><dd>ReadOnly</dd></div><div><dt>発行</dt><dd>2026-09-14 04:15:05</dd></div><div><dt>有効期限</dt><dd><span class="status_badge pending">無期限</span></dd></div><div><dt>最終使用</dt><dd>2026-10-24 01:15:05</dd></div></dl>
+              </div>
+              <div class="api_key_card">
+                <div class="api_key_card_head"><div class="api_key_card_label">AI エージェント用</div><button type="button" class="icon_button danger" title="削除" aria-label="削除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></div>
+                <dl><div><dt>権限</dt><dd>ReadWrite</dd></div><div><dt>発行</dt><dd>2026-10-22 04:15:05</dd></div><div><dt>有効期限</dt><dd>2027-01-20 04:15:05<span class="runtime_text">あと 88 日</span></dd></div><div><dt>最終使用</dt><dd>2026-10-24 03:55:05</dd></div></dl>
+              </div>
+              <div class="api_key_card">
+                <div class="api_key_card_head"><div class="api_key_card_label"><span class="null_val">メモなし</span></div><button type="button" class="icon_button danger" title="削除" aria-label="削除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></div>
+                <dl><div><dt>権限</dt><dd>ReadOnly</dd></div><div><dt>発行</dt><dd>2026-10-23 23:15:05</dd></div><div><dt>有効期限</dt><dd>2026-10-24 10:15:05<span class="runtime_text">あと 6 時間</span></dd></div><div><dt>最終使用</dt><dd><span class="null_val">なし</span></dd></div></dl>
+              </div>
+              <div class="api_key_card expired">
+                <div class="api_key_card_head"><div class="api_key_card_label">古い作業用</div><button type="button" class="icon_button danger" title="削除" aria-label="削除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></div>
+                <dl><div><dt>権限</dt><dd>ReadWrite</dd></div><div><dt>発行</dt><dd>2026-07-16 04:15:05</dd></div><div><dt>有効期限</dt><dd>2026-10-14 04:15:05<span class="runtime_text">期限切れ</span></dd></div><div><dt>最終使用</dt><dd>2026-10-12 04:15:05</dd></div></dl>
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div>
+  <input type="checkbox" id="m_history" class="modal_toggle" hidden>
+  <div class="modal_overlay">
+    <label for="m_history" class="modal_backdrop"></label>
+    <div class="modal_box modal_wide" role="dialog" aria-modal="true">
+      <div class="modal_title"><span>自分の操作の履歴</span><label for="m_history" class="modal_close" title="閉じる" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></label></div>
+      <div class="modal_body">
+        <div class="runtime_text" style="margin-bottom:6px">自分の分だけ(新しい順)。全員の分は、管理者が管理の画面の「監査ログ」で見る。</div>
+        <div>
+          <div class="data_table_wrap">
+            <table class="data_table">
+              <thead>
+                <tr><th>日時</th><th>操作</th><th>対象</th><th>結果</th><th>経路</th></tr>
+              </thead>
+              <tbody>
+                <tr><td style="white-space:nowrap">2026-10-24 04:00:05</td><td>登録</td><td><a href="template_detail.html">report.html</a></td><td><span class="status_badge completed">Success</span></td><td>APIキー</td></tr>
+                <tr><td style="white-space:nowrap">2026-10-24 02:15:05</td><td>APIキーの発行</td><td>AI エージェント用</td><td><span class="status_badge completed">Success</span></td><td>画面</td></tr>
+                <tr class="row_failed"><td style="white-space:nowrap">2026-10-24 01:15:05</td><td>削除</td><td>old.md</td><td><span class="status_badge failed">Denied</span></td><td>APIキー</td></tr>
+                <tr><td style="white-space:nowrap">2026-10-23 23:15:05</td><td>ログイン</td><td>―</td><td><span class="status_badge completed">Success</span></td><td>画面</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <span class="footer_copyright">&copy; {{年}} {{会社名}}</span>
+  <span class="footer_version">Ver. {{バージョン}}</span>
+</div>
+
+</body>
+</html>
