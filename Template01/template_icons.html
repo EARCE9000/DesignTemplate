@@ -536,17 +536,5 @@
   <span class="footer_version">Ver. {{バージョン}}</span>
 </div>
 
-<!-- 見本だけの仕掛け: ほかの見本のヘッダから「template_icons.html#m_apikeys」のように来たら、そのモーダルを開いて出す。
-     本番の画面では、ヘッダのアイコンはその画面の中でモーダルを開く(ページを移らない)。 -->
-<script>
-  (function () {
-    function openFromHash() {
-      var t = location.hash && document.getElementById(location.hash.slice(1));
-      if (t && t.classList.contains("modal_toggle")) { t.checked = true; }
-    }
-    openFromHash();
-    window.addEventListener("hashchange", openFromHash);
-  })();
-</script>
 </body>
 </html>
