@@ -45,7 +45,9 @@
     <label for="m_history" class="header_icon_button" title="操作履歴" aria-label="操作履歴" style="cursor:pointer;">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>
     </label>
-    <a href="#" class="header_icon_button" title="ログアウト" aria-label="ログアウト">
+    <!-- ログアウトは、確認のモーダルを出さずに、押したらすぐ切る。本番は href="./logout"(サービスのセッションを捨てて、トップへ戻す。
+         IdP のログインは残るので、トップからそのまま入り直せる)。見本は、トップの代わりにメニュー(template_menu.html)へ移る -->
+    <a href="template_menu.html" class="header_icon_button" title="ログアウト" aria-label="ログアウト">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
     </a>
   </div>
