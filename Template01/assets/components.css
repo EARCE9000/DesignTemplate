@@ -907,6 +907,9 @@ button.icon_button        { width: 28px; height: 26px; padding: 0; margin: 0; fo
 /* ヘッダーのベル(通知の On/Off)。Off のときは薄く、斜線を引く */
 .header_icon_button.is_off { opacity: 0.45; position: relative; }
 .header_icon_button.is_off::after { content: ""; position: absolute; left: 6px; right: 6px; top: 50%; border-top: 2px solid currentColor; transform: rotate(-35deg); }
+/* 見本の通知のベル(JS 不要)。チェックボックス(notify_toggle)を入れたら Off の見た目にする。本番は is_off を付け外しする */
+.notify_toggle:checked + .header_icon_button { opacity: 0.45; position: relative; }
+.notify_toggle:checked + .header_icon_button::after { content: ""; position: absolute; left: 6px; right: 6px; top: 50%; border-top: 2px solid currentColor; transform: rotate(-35deg); }
 
 /* ===== APIキーの管理(発行の欄・発行した直後の欄。見本は template_icons.html) */
 .key_form        { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; }
