@@ -1010,7 +1010,9 @@ tr.row_expired td { color: #9a9a9a; }
 .tool_body { padding: 4px 14px 12px; font-size: 10pt; line-height: 1.7; }
 .tool_intro { margin-bottom: 10px; }
 .tool_actions { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 4px 0 12px; }
-.tool_actions button { margin: 0; }
+/* ツールのボタンは 1 行で出す。「登録依頼文をコピー」(全角 9 文字)が入るよう、幅は文字に合わせて広げる(10em より狭くはしない) */
+.tool_actions button,
+.tool_actions .link_button { margin: 0; width: auto; min-width: 10em; }
 .tool_actions .inline_icon { width: 1em; height: 1em; margin-left: 4px; }
 .tool_steps_title { font-weight: bold; margin-bottom: 2px; }
 .tool_steps ol { margin: 0; padding-left: 1.6em; }
