@@ -125,6 +125,9 @@ body {
   justify-content: space-between;
   gap: 2px 16px;
   margin-top: auto;
+  position: sticky;      /* 常に画面の下端に見せる */
+  bottom: 0;
+  z-index: 10;           /* モーダル(1000〜)より下 */
   padding: 0 10px;
   line-height: 24px;
   background: #16160e;   /* ヘッダと同じ黒帯 */
